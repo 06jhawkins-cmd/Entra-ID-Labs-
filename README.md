@@ -182,24 +182,24 @@ In this lab, I configured the unified Microsoft Authenticator policy, audited MF
 ### 1. Configured Microsoft Authenticator Policy
 In the Microsoft Entra admin center under **Authentication methods > Policies > Microsoft Authenticator**, I enabled OTP codes, verified **Require number matching for push notifications** was **Enabled** for **All users**, and confirmed application name display was active.
 
-![Microsoft Authenticator Settings](images/01-authenticator-policy-settings.png)
+![Microsoft Authenticator Settings](images01-authenticator-policy-settings.png)
 
 ### 2. Audited MFA Service Settings
 In the **Per-user multifactor authentication** service settings blade, I verified that **App passwords** were disabled, reviewed **Trusted IPs**, and confirmed **Remember multifactor authentication on trusted device** was set to `14` days.
 
-![MFA Service Settings](images/02-mfa-service-settings.png)
+![MFA Service Settings](images02-mfa-service-settings.png)
 
 ### 3. Enabled Per-User MFA
 Under the **Users** tab in Per-User MFA, I enabled MFA on a test account (`KeithM@://onmicrosoft.com`) to verify legacy per-user controls before transitioning to Conditional Access policies in Lab 6.
 
-![Per-User MFA Users](images/03-per-user-mfa-users.png)
+![Per-User MFA Users](images03-per-user-mfa-users.png)
 
 ### 4. Completed Microsoft Authenticator Registration
 I signed in as `KeithM@://onmicrosoft.com` in a separate private browser session and linked Microsoft Authenticator as the default sign-in method (`Authenticator Added`).
 
-![Microsoft Authenticator Registered](images/04-authenticator-added.png)
+![Microsoft Authenticator Registered](images04-authenticator-added.png)
 
 ### 5. Verified Number-Matching MFA Challenge at Sign-In
 Signing back in as `KeithM@://onmicrosoft.com` triggered the **Approve sign in request** prompt displaying the two-digit number-matching challenge (`24`) alongside the `14`-day trusted device checkbox.
 
-![MFA Number Matching Sign-In Challenge](images/05-mfa-number-matching-prompt.png)
+![MFA Number Matching Sign-In Challenge](images05-mfa-number-matching-prompt.png)
