@@ -203,3 +203,41 @@ I signed in as `KeithM@://onmicrosoft.com` in a separate private browser session
 Signing back in as `KeithM@://onmicrosoft.com` triggered the **Approve sign in request** prompt displaying the two-digit number-matching challenge (`24`) alongside the `14`-day trusted device checkbox.
 
 ![MFA Number Matching Sign-In Challenge](images05-mfa-number-matching-prompt.png)
+
+
+
+# Lab 6: Conditional Access Policies
+
+## What I Did
+
+In this lab, I disabled tenant-wide Security Defaults and built a group-scoped Conditional Access policy (`CA01-Require-MFA-Lab2-Security-Group`) in my tenant (`://onmicrosoft.com`) to enforce Multi-Factor Authentication (MFA) specifically for members of `Lab2-Security-Group`, verified the MFA prompt and registration flow on a test account (`FinnH@://onmicrosoft.com`), and audited the policy evaluation in Microsoft Entra Sign-in logs.
+
+## Why This Matters in IAM
+
+* **Conditional Access vs. Security Defaults:** Security Defaults apply rigid, one-size-fits-all rules to every user. Disabling them lets IAM teams use Conditional Access as an "if-this-then-that" decision engine to enforce stricter authentication rules based on group membership, application sensitivity, or sign-in risk.
+* **Break-Glass Admin Exclusion:** Always excluding at least one emergency administrator account from Conditional Access policies prevents total tenant lockout if an MFA provider goes down or a policy is misconfigured.
+* **Controlled Group Rollout & Log Auditing:** Scoping MFA policies to a pilot security group (`Lab2-Security-Group`) lets engineers test user registration and sign-in friction before rolling out enforcement company-wide, while Sign-in logs provide concrete audit proof that policies evaluated properly.
+
+## Walkthrough & Verification
+
+### 1. Disabled Security Defaults & Built the Conditional Access Policy
+
+In the Microsoft Entra admin center, I turned off **Security Defaults** under **Properties** and navigated to **Protection > Conditional Access > Policies** to create `CA01-Require-MFA-Lab2-Security-Group`:
+* **Assignments:** Included **1 group** (`Lab2-Security-Group`) and excluded **1 user** (my dedicated Global Administrator account, `JadonAdmin`).
+* **Target resources:** Applied to **All resources**.
+* **Access controls (Grant):** Set to **Require multifactor authentication**.
+* **Enable policy:** Switched to **On** to enforce live sign-in evaluation.
+
+![Conditional Access Policy Details](images01-ca-policy-details.png)
+
+### 2. Verified MFA Enforcement & Registration on Test User (`FinnH`)
+
+Next, I signed in as test user `FinnH@://onmicrosoft.com` (a member of `Lab2-Security-Group`) in a separate browser session. Conditional Access intercepted the login, enforced MFA registration, and verified setup completion across both **Microsoft Authenticator** and backup **Email** (`07jhawkins@gmail.com`).
+
+![FinnH MFA Setup Complete](images02-finnh-mfa-setup-complete.png)
+
+### 3. Audited Policy Evaluation in Entra Sign-In Logs
+
+Finally, I opened **Conditional Access > Sign-in logs** and inspected the interactive sign-in event for **Finn Hines** accessing **My Apps**. Under the **Conditional Access** tab, the logs confirmed that `CA01-Require-MFA-Lab2-Security-Group` evaluated with a **Result** of **Success** and enforced the **Require multifactor authentication** grant control.
+
+![Conditional Access Sign-In Logs](images03-ca-signin-logs.png)
